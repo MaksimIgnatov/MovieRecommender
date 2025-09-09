@@ -15,6 +15,8 @@
 
 ---
 
+Рекомендательная система фильмов на основе пользовательских оценок и содержательных характеристик.
+
 ## 🌟 Особенности
 
 - 🤖 **Два алгоритма рекомендаций**: Collaborative Filtering и Content-Based Filtering
@@ -29,10 +31,6 @@
 ### С Docker (Рекомендуется)
 
 ```bash
-# Клонируйте репозиторий
-git clone https://github.com/yourusername/MovieRecommender.git
-cd MovieRecommender
-
 # Запустите с Docker Compose
 docker-compose up --build
 
@@ -50,28 +48,27 @@ pip install -r requirements.txt
 python run_demo.py
 ```
 
-## 📈 Результаты
+## 🐳 Docker команды
 
-Система создает:
+```bash
+# Сборка образа
+python docker_scripts.py build
 
-- 🎬 **Топ-10 рекомендаций** для каждого пользователя
-- 📊 **Визуализации** предпочтений и статистики
-- 📁 **CSV файлы** с детальными результатами
-- 📈 **Графики** для анализа данных
+# Запуск демонстрации
+python docker_scripts.py run
 
-## 🛠 Технологии
+# Запуск с docker-compose
+python docker_scripts.py compose
 
-<div align="center">
+# Запуск Jupyter notebook
+python docker_scripts.py jupyter
 
-| Технология | Описание |
-|------------|----------|
-| ![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=flat&logo=python&logoColor=white) | Основной язык программирования |
-| ![Pandas](https://img.shields.io/badge/Pandas-2.0+-150458?style=flat&logo=pandas&logoColor=white) | Обработка данных |
-| ![Scikit-learn](https://img.shields.io/badge/Scikit--learn-1.3+-F7931E?style=flat&logo=scikit-learn&logoColor=white) | Машинное обучение |
-| ![Matplotlib](https://img.shields.io/badge/Matplotlib-3.7+-11557c?style=flat&logo=matplotlib&logoColor=white) | Визуализация |
-| ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white) | Контейнеризация |
+# Запуск тестов
+python docker_scripts.py test
 
-</div>
+# Очистка контейнеров
+python docker_scripts.py clean
+```
 
 ## 📊 Алгоритмы
 
@@ -110,20 +107,25 @@ collab_recs, content_recs, hybrid_recs = recommender.get_recommendations(user_id
 recommender.create_visualizations()
 ```
 
-### Docker команды
+### Программное использование
 
-```bash
-# Сборка образа
-python docker_scripts.py build
+```python
+from main import MovieRecommender
 
-# Запуск демонстрации
-python docker_scripts.py run
+# Создаем экземпляр системы
+recommender = MovieRecommender()
 
-# Запуск Jupyter
-python docker_scripts.py jupyter
+# Загружаем и подготавливаем данные
+recommender.load_and_prepare_data()
 
-# Запуск тестов
-python docker_scripts.py test
+# Получаем рекомендации для пользователя
+collab_recs, content_recs, hybrid_recs = recommender.get_recommendations(user_id=1, n_recommendations=10)
+
+# Создаем визуализации
+recommender.create_visualizations()
+
+# Анализируем предпочтения пользователя
+recommender.analyze_user_preferences(user_id=1)
 ```
 
 ## 📁 Структура проекта
@@ -133,7 +135,8 @@ MovieRecommender/
 ├── 🐳 Docker файлы
 │   ├── Dockerfile
 │   ├── docker-compose.yml
-│   └── docker_scripts.py
+│   ├── docker_scripts.py
+│   └── .dockerignore
 ├── 🐍 Python модули
 │   ├── main.py                    # Основная система
 │   ├── data_loader.py             # Загрузка данных
@@ -143,8 +146,9 @@ MovieRecommender/
 │   └── config.py                  # Конфигурация
 ├── 📚 Документация
 │   ├── README.md
-│   ├── INSTALL.md
-│   └── COVER.md
+│   ├── docs/README.md
+│   ├── docs/INSTALL.md
+│   └── docs/DEPLOYMENT.md
 ├── 🧪 Тестирование
 │   ├── test_recommender.py
 │   └── examples.py
@@ -152,30 +156,72 @@ MovieRecommender/
     └── assets/image.png           # Логотип проекта
 ```
 
-## 🎨 Скриншоты
+## 🛠 Технологии
 
-<div align="center">
+| Технология | Описание |
+|------------|----------|
+| ![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=flat&logo=python&logoColor=white) | Основной язык программирования |
+| ![Pandas](https://img.shields.io/badge/Pandas-2.0+-150458?style=flat&logo=pandas&logoColor=white) | Обработка данных |
+| ![Scikit-learn](https://img.shields.io/badge/Scikit--learn-1.3+-F7931E?style=flat&logo=scikit-learn&logoColor=white) | Машинное обучение |
+| ![Matplotlib](https://img.shields.io/badge/Matplotlib-3.7+-11557c?style=flat&logo=matplotlib&logoColor=white) | Визуализация |
+| ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white) | Контейнеризация |
 
-### Визуализация жанров
-![Genre Distribution](plots/genre_distribution.png)
+## 📈 Результаты
 
-### Анализ оценок
-![Rating Analysis](plots/rating_distribution.png)
+Система создает:
 
-### Рекомендации пользователя
-![User Recommendations](plots/user_preferences.png)
+- 🎬 **Топ-10 рекомендаций** для каждого пользователя
+- 📊 **Визуализации** предпочтений и статистики
+- 📁 **CSV файлы** с детальными результатами
+- 📈 **Графики** для анализа данных
 
-</div>
+## 🔧 Настройка
 
-## 🤝 Вклад в проект
+### Конфигурация
+Отредактируйте файл `config.py` для изменения параметров:
 
-Мы приветствуем вклад в развитие проекта! 
+```python
+# Изменение количества рекомендаций
+RECOMMENDATION_CONFIG = {
+    'default_n_recommendations': 15,  # Было 10
+}
 
-1. **Fork** репозитория
-2. Создайте **feature branch** (`git checkout -b feature/AmazingFeature`)
-3. **Commit** изменения (`git commit -m 'Add some AmazingFeature'`)
-4. **Push** в branch (`git push origin feature/AmazingFeature`)
-5. Откройте **Pull Request**
+# Изменение веса content-based подхода
+CONTENT_CONFIG = {
+    'content_weight': 0.7,  # Было 0.6
+}
+```
+
+### Сценарии использования
+```python
+from main import MovieRecommender
+from config import get_config
+
+# Демонстрационный режим
+config = get_config('demo')
+recommender = MovieRecommender(config=config, scenario='demo')
+
+# Продакшн режим
+config = get_config('production')
+recommender = MovieRecommender(config=config, scenario='production')
+
+# Исследовательский режим
+config = get_config('research')
+recommender = MovieRecommender(config=config, scenario='research')
+```
+
+## 🧪 Тестирование
+
+```bash
+# Запуск всех тестов
+python test_recommender.py
+
+# Запуск примеров
+python examples.py
+
+# Запуск с Docker
+python docker_scripts.py test
+```
 
 ## 📄 Лицензия
 
@@ -184,9 +230,6 @@ MovieRecommender/
 ## 👨‍💻 Автор
 
 **Maxim** - *Pet Project*
-
-- GitHub: [@yourusername](https://github.com/yourusername)
-- LinkedIn: [Your LinkedIn](https://linkedin.com/in/yourprofile)
 
 ## 🙏 Благодарности
 
@@ -200,7 +243,5 @@ MovieRecommender/
 <div align="center">
 
 **⭐ Если проект понравился, поставьте звезду! ⭐**
-
-[![GitHub stars](https://img.shields.io/github/stars/yourusername/MovieRecommender?style=social)](https://github.com/yourusername/MovieRecommender)
 
 </div>

@@ -84,5 +84,4 @@ docs/_build/
 site/
 
 # Docker
-.dockerignore
 docker-compose.override.yml
