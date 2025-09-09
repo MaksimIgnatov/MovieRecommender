@@ -48,8 +48,7 @@ MovieRecommender - это система рекомендаций фильмов
 ### С Docker (Рекомендуется)
 
 ```bash
-# Клонируйте репозиторий
-git clone https://github.com/yourusername/MovieRecommender.git
+# Перейдите в папку проекта
 cd MovieRecommender
 
 # Запустите с Docker Compose
@@ -61,9 +60,8 @@ python docker_scripts.py compose
 
 ### Локальная установка
 
-1. Клонируйте репозиторий:
+1. Перейдите в папку проекта:
 ```bash
-git clone https://github.com/yourusername/MovieRecommender.git
 cd MovieRecommender
 ```
 

@@ -5,8 +5,7 @@
 ### Локальное развертывание
 
 ```bash
-# Клонируйте репозиторий
-git clone https://github.com/yourusername/MovieRecommender.git
+# Перейдите в папку проекта
 cd MovieRecommender
 
 # Запустите с Docker Compose
@@ -79,7 +78,7 @@ aws ecs create-cluster --cluster-name movie-recommender
   "containerDefinitions": [
     {
       "name": "movie-recommender",
-      "image": "yourusername/movie-recommender:latest",
+      "image": "movie-recommender:latest",
       "portMappings": [
         {
           "containerPort": 8888,
@@ -134,7 +133,7 @@ gcloud run deploy movie-recommender \
 az container create \
   --resource-group myResourceGroup \
   --name movie-recommender \
-  --image yourusername/movie-recommender:latest \
+  --image movie-recommender:latest \
   --cpu 1 \
   --memory 1 \
   --ports 8888 \
@@ -162,7 +161,7 @@ spec:
     spec:
       containers:
       - name: movie-recommender
-        image: yourusername/movie-recommender:latest
+        image: movie-recommender:latest
         ports:
         - containerPort: 8888
         resources:
